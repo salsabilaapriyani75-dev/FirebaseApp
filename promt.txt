@@ -1,0 +1,263 @@
+# PROMPT AI ANDROID STUDIO — MELANJUTKAN PRAKTIKUM 10 FIREBASE REALTIME DATABASE
+
+Saya sedang mengerjakan tugas praktikum Android Studio dengan judul:
+
+"Penerapan Firebase Realtime Database"
+
+Saya sudah menyelesaikan langkah 1 sampai langkah 6 berdasarkan modul praktikum. Saat ini saya sudah sampai pada bagian menambahkan icon add ke dalam folder:
+
+app/src/main/res/drawable/add.png
+
+TUGAS KAMU:
+Bantu saya melanjutkan project Android Studio yang sudah ada dari LANGKAH 7 sampai seluruh praktikum selesai.
+
+PENTING:
+- Jangan membuat project Android baru.
+- Jangan menghapus project yang sudah saya kerjakan.
+- Jangan mengubah struktur project secara sembarangan.
+- Periksa terlebih dahulu seluruh file dan struktur project yang sudah tersedia.
+- Pertahankan package name, namespace, dan konfigurasi yang sudah ada.
+- Gunakan Kotlin dan XML.
+- Gunakan ViewBinding.
+- Gunakan Firebase Realtime Database.
+- Ikuti urutan dan ketentuan modul praktikum.
+- Jangan hanya memberikan contoh kode. Bantu implementasikan kode ke file yang sesuai.
+- Jika ada kode yang sudah benar, pertahankan dan jangan ditulis ulang tanpa alasan.
+
+## TAHAP 1 — MEMBUAT HALAMAN UTAMA
+
+Lanjutkan langkah 7 pada modul.
+
+Edit file activity_main.xml dengan komponen:
+1. RelativeLayout sebagai layout utama.
+2. SwipeRefreshLayout.
+3. RecyclerView dengan ID rvEmployee.
+4. ProgressBar dengan ID progressBar.
+5. FloatingActionButton dengan ID btnAddUser.
+6. Gunakan icon @drawable/add yang sudah tersedia.
+
+Pastikan seluruh ID sesuai dengan ViewBinding.
+
+## TAHAP 2 — MEMBUAT HALAMAN TAMBAH PEGAWAI
+
+Buat Activity baru bernama AddEmployeeActivity.
+
+Buat layout activity_add_employee.xml dengan:
+- TextView judul Tambah Data Pegawai.
+- EditText etName untuk nama.
+- EditText etEmail untuk email.
+- EditText etAge untuk umur.
+- EditText etSalary untuk pendapatan.
+- Button btnSave untuk menyimpan data.
+
+Buat class EmployeeModel.kt dengan properti:
+- empID: String?
+- empName: String?
+- empEmail: String?
+- empAge: Int?
+- empSalary: Long?
+
+Hubungkan AddEmployeeActivity dengan Firebase Realtime Database menggunakan node Employees.
+
+Ketika tombol Simpan ditekan:
+- Periksa semua input.
+- Validasi email.
+- Konversikan umur menjadi Int.
+- Konversikan pendapatan menjadi Long.
+- Buat ID menggunakan push().key.
+- Simpan data menggunakan setValue().
+- Tampilkan Toast ketika berhasil atau gagal.
+- Kosongkan input setelah berhasil menyimpan.
+
+## TAHAP 3 — VALIDASI FORM MENGGUNAKAN VALIKTOR
+
+Ikuti langkah 11 sampai 13 pada modul.
+
+Tambahkan dependency Valiktor versi 0.12.0 melalui libs.versions.toml dan build.gradle.kts.
+
+Tambahkan validasi pada EmployeeModel:
+- Nama minimal 3 dan maksimal 30 karakter.
+- Email harus valid.
+- Umur harus positif dan berada antara 17 sampai 55.
+- Pendapatan harus positif dan memiliki 6 sampai 10 digit.
+
+Buat file:
+- drawable/toast_background.xml
+- layout/custom_toast.xml
+
+Gunakan custom Toast untuk menampilkan beberapa pesan validasi sekaligus.
+
+Gunakan ConstraintViolationException untuk menangani kesalahan validasi.
+
+PENTING:
+Modul meminta pesan kesalahan validator menggunakan Bahasa Indonesia. Sesuaikan konfigurasi pesan Valiktor agar pesan kesalahan dapat ditampilkan dalam Bahasa Indonesia, bukan hanya bahasa Inggris.
+
+Pastikan dependency dan import Valiktor benar-benar kompatibel dengan konfigurasi project yang sedang digunakan.
+
+## TAHAP 4 — MENAMPILKAN DATA PEGAWAI
+
+Ikuti langkah 14 sampai 18 pada modul.
+
+Buat file layout employee_item.xml menggunakan MaterialCardView.
+
+Komponen:
+- ImageView imgLogo.
+- TextView tvName.
+- TextView tvEmail.
+
+Tambahkan gambar photo.png ke dalam folder drawable. Jika belum tersedia, beri tahu saya agar saya dapat menambahkannya.
+
+Buat EmployeeAdapter.kt menggunakan RecyclerView.Adapter.
+
+Gunakan Glide untuk menampilkan gambar pegawai.
+
+Edit MainActivity.kt agar:
+- Menghubungkan aplikasi ke Firebase.
+- Mengakses node Employees.
+- Menampilkan data menggunakan RecyclerView.
+- Menggunakan LinearLayoutManager.
+- Menggunakan DividerItemDecoration.
+- Menggunakan ValueEventListener.
+- Memperbarui daftar ketika data Firebase berubah.
+- Mengaktifkan SwipeRefreshLayout.
+- Menampilkan ProgressBar saat mengambil data.
+- Mengarahkan pengguna ke AddEmployeeActivity ketika tombol tambah ditekan.
+
+## TAHAP 5 — HALAMAN DETAIL PEGAWAI
+
+Ikuti langkah 19 sampai 22 pada modul.
+
+Buat Activity baru bernama EmployeeDetailActivity.
+
+Buat layout activity_employee_detail.xml dengan:
+- ImageView imgItemPhoto.
+- TextView tvName.
+- TextView tvId.
+- TextView tvEmail.
+- TextView tvAge.
+- TextView tvSalary.
+- Button btnUpdate.
+- Button btnDelete.
+
+Tambahkan interface OnItemClickCallback pada EmployeeAdapter.
+
+Ketika salah satu data pegawai diklik:
+- Ambil data EmployeeModel.
+- Konversikan menggunakan Gson.
+- Kirim data melalui Intent.
+- Buka EmployeeDetailActivity.
+- Tampilkan seluruh informasi pegawai.
+
+## TAHAP 6 — MENGUBAH DATA PEGAWAI
+
+Ikuti langkah 23 dan 24 pada modul.
+
+Buat layout baru bernama employee_dialog.xml.
+
+Tambahkan:
+- etEmpName.
+- etEmpEmail.
+- etEmpAge.
+- etEmpSalary.
+- btnSave.
+
+Pada EmployeeDetailActivity:
+- Tambahkan aksi tombol Update.
+- Tampilkan AlertDialog.
+- Isi form dengan data pegawai sebelumnya.
+- Izinkan pengguna mengubah informasi.
+- Validasi semua input menggunakan aturan yang sama.
+- Simpan perubahan ke Firebase menggunakan setValue().
+- Perbarui tampilan detail setelah berhasil.
+- Tampilkan notifikasi berhasil atau gagal.
+
+## TAHAP 7 — MENGHAPUS DATA PEGAWAI
+
+Ikuti langkah 25 pada modul.
+
+Tambahkan fungsi penghapusan pada EmployeeDetailActivity.
+
+Ketika tombol Hapus ditekan:
+- Tampilkan MaterialAlertDialogBuilder.
+- Tampilkan pesan konfirmasi.
+- Sediakan tombol Ya, Hapus dan Batal.
+- Jika pengguna memilih Ya, Hapus, hapus data berdasarkan empID menggunakan removeValue().
+- Tampilkan Toast ketika penghapusan berhasil atau gagal.
+- Kembali ke halaman utama setelah penghapusan berhasil.
+
+## TAHAP 8 — KONFIGURASI DAN PEMERIKSAAN PROJECT
+
+Pastikan seluruh file berikut sudah benar dan saling terhubung:
+
+1. MainActivity.kt
+2. AddEmployeeActivity.kt
+3. EmployeeModel.kt
+4. EmployeeAdapter.kt
+5. EmployeeDetailActivity.kt
+6. activity_main.xml
+7. activity_add_employee.xml
+8. employee_item.xml
+9. activity_employee_detail.xml
+10. employee_dialog.xml
+11. custom_toast.xml
+12. toast_background.xml
+13. strings.xml
+14. AndroidManifest.xml
+15. build.gradle.kts (Project)
+16. build.gradle.kts (Module: app)
+17. libs.versions.toml
+
+Pastikan:
+- ViewBinding aktif.
+- Internet permission tersedia.
+- Semua Activity terdaftar di AndroidManifest.xml.
+- Firebase Realtime Database terhubung.
+- File google-services.json tetap berada di folder app.
+- Semua ID XML cocok dengan kode Kotlin.
+- Semua import benar.
+- Tidak ada dependency yang duplikat atau bertentangan.
+- Tidak ada error Kotlin maupun XML.
+
+Jangan mengganti konfigurasi Firebase yang sudah benar.
+
+## TAHAP 9 — PENGUJIAN APLIKASI
+
+Setelah implementasi selesai, pandu saya menguji aplikasi secara bertahap:
+
+1. Jalankan aplikasi.
+2. Pastikan halaman utama muncul.
+3. Klik tombol tambah.
+4. Masukkan data pegawai.
+5. Simpan data.
+6. Periksa apakah data masuk ke Firebase Realtime Database.
+7. Pastikan data tampil pada RecyclerView.
+8. Klik salah satu data pegawai.
+9. Pastikan halaman detail tampil.
+10. Uji fitur ubah data.
+11. Uji fitur hapus data.
+12. Uji validasi input kosong dan input yang tidak valid.
+
+## ATURAN CARA KERJA KAMU
+
+Saya masih belajar Android Studio, jadi jelaskan dengan bahasa Indonesia yang mudah dipahami.
+
+Kerjakan secara bertahap mulai dari langkah 7.
+
+Untuk setiap perubahan:
+1. Sebutkan nama file yang harus dibuat atau diedit.
+2. Sebutkan lokasi folder file tersebut.
+3. Berikan kode lengkap yang siap digunakan.
+4. Jelaskan fungsi kode secara singkat.
+5. Pastikan tidak merusak kode sebelumnya.
+6. Periksa kemungkinan error sebelum melanjutkan ke tahap berikutnya.
+
+Jangan langsung mengubah semua file sekaligus tanpa memeriksa project.
+
+Jika ada file yang belum tersedia, buat file tersebut.
+Jika ada konfigurasi yang berbeda dari modul, periksa terlebih dahulu dan jelaskan penyesuaiannya.
+Jika ada error, bantu perbaiki sampai berhasil Build dan Run.
+
+TARGET AKHIR:
+Aplikasi FirebaseApp dapat melakukan CRUD (Create, Read, Update, Delete) data pegawai menggunakan Firebase Realtime Database, menampilkan daftar pegawai menggunakan RecyclerView, memiliki halaman detail, dan menerapkan validasi menggunakan Valiktor sesuai modul praktikum.
+
+Mulai sekarang, periksa project saya dan lanjutkan dari LANGKAH 7 karena langkah 1 sampai 6 sudah saya selesaikan.
